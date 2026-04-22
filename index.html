@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>植物大战僵尸</title>
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div id="gameContainer" class="game-container">
+        <!-- 游戏画布 - 使用CSS控制尺寸以填满容器 -->
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- UI覆盖层 -->
+        <div id="uiOverlay" class="ui-overlay">
+            <!-- 顶部栏 -->
+            <div id="topBar" class="top-bar">
+                <!-- 阳光计数器 -->
+                <div id="sunCounter" class="sun-counter">
+                    <div id="sunIcon" class="sun-icon"></div>
+                    <span id="sunValue" class="sun-value">150</span>
+                </div>
+                
+                <!-- 波次信息 -->
+                <div id="waveInfo" class="wave-info">
+                    <span class="wave-label">波次</span>
+                    <span id="waveNumber" class="wave-number">0</span>
+                    <span class="wave-divider">/</span>
+                    <span id="totalWaves" class="total-waves">10</span>
+                </div>
+                
+                <!-- 植物选择器 -->
+                <div id="plantSelector" class="plant-selector">
+                    <!-- 冷却时间提示 -->
+                    <div id="cooldownIndicator" class="cooldown-indicator hidden">
+                        <span id="cooldownText" class="cooldown-text"></span>
+                    </div>
+                    
+                    <!-- 向日葵卡片 -->
+                    <div class="plant-card" data-plant="sunflower" onclick="selectPlant('sunflower')">
+                        <canvas class="card-preview" width="40" height="40"></canvas>
+                        <span class="plant-cost">50</span>
+                        <div class="cooldown-overlay"></div>
+                    </div>
+                    <!-- 豌豆射手卡片 -->
+                    <div class="plant-card" data-plant="peashooter" onclick="selectPlant('peashooter')">
+                        <canvas class="card-preview" width="40" height="40"></canvas>
+                        <span class="plant-cost">100</span>
+                        <div class="cooldown-overlay"></div>
+                    </div>
+                    <!-- 坚果墙卡片 -->
+                    <div class="plant-card" data-plant="wallnut" onclick="selectPlant('wallnut')">
+                        <canvas class="card-preview" width="40" height="40"></canvas>
+                        <span class="plant-cost">50</span>
+                        <div class="cooldown-overlay"></div>
+                    </div>
+                    <!-- 雪球射手卡片 -->
+                    <div class="plant-card" data-plant="snowpea" onclick="selectPlant('snowpea')">
+                        <canvas class="card-preview" width="40" height="40"></canvas>
+                        <span class="plant-cost">175</span>
+                        <div class="cooldown-overlay"></div>
+                    </div>
+                </div>
+                
+                <!-- 速度控制 -->
+                <div id="speedControl" class="speed-control">
+                    <span class="speed-label">僵尸速度:</span>
+                    <input type="range" id="speedSlider" class="speed-slider" 
+                           min="0.5" max="3" step="0.1" value="1">
+                    <span id="speedValue" class="speed-value">1.0x</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 游戏结束界面 -->
+        <div id="gameOverScreen" class="game-over-screen hidden">
+            <div class="game-over-content">
+                <h1 class="game-over-title">僵尸吃掉了你的大脑!</h1>
+                <p id="gameOverStats" class="game-over-stats"></p>
+                <button class="restart-btn" onclick="restartGame()">重新开始</button>
+            </div>
+        </div>
+        
+        <!-- 胜利界面 -->
+        <div id="winScreen" class="win-screen hidden">
+            <div class="win-content">
+                <h1 class="win-title">胜利!</h1>
+                <p id="winStats" class="win-stats"></p>
+                <button class="restart-btn" onclick="restartGame()">再玩一次</button>
+            </div>
+        </div>
+        
+        <!-- 游戏提示 -->
+        <div id="gameTips" class="game-tips">
+            <p>点击阳光来收集它！选择植物然后点击草坪来种植。</p>
+        </div>
+    </div>
+    
+    <!-- 游戏脚本 - 按依赖顺序加载 -->
+    
+    <!-- 1. 常量配置 -->
+    <script src="js/constants.js"></script>
+    
+    <!-- 2. 数据配置 -->
+    <script src="js/data/plantData.js"></script>
+    <script src="js/data/zombieData.js"></script>
+    
+    <!-- 3. 工具函数 -->
+    <script src="js/utils/helpers.js"></script>
+    
+    <!-- 4. 游戏状态 -->
+    <script src="js/game/state.js"></script>
+    
+    <!-- 5. 实体类 -->
+    <script src="js/entities/projectile.js"></script>
+    <script src="js/entities/fallingSun.js"></script>
+    
+    <!-- 6. 植物类 -->
+    <script src="js/plants/sunflower.js"></script>
+    <script src="js/plants/peashooter.js"></script>
+    <script src="js/plants/wallnut.js"></script>
+    <script src="js/plants/snowpea.js"></script>
+    
+    <!-- 7. 僵尸类 -->
+    <script src="js/zombies/basicZombieOnly.js"></script>
+    <script src="js/zombies/fastZombie.js"></script>
+    <script src="js/zombies/coneZombie.js"></script>
+    
+    <!-- 8. 游戏核心逻辑 -->
+    <script src="js/game/core.js"></script>
+</body>
+</html>
